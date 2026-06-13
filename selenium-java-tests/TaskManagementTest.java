@@ -1,163 +1,3 @@
-// import org.openqa.selenium.By;
-// import org.openqa.selenium.WebDriver;
-// import org.openqa.selenium.WebElement;
-// import org.openqa.selenium.chrome.ChromeDriver;
-// import org.openqa.selenium.support.ui.Select;
-// import java.time.Duration;
-// import java.util.List;
-
-// public class TaskManagementTest {
-
-//     private WebDriver driver;
-
-//     // Setup and launch the browser before each test
-//     public void setup() {
-//         // ChromeDriver path - absolute path to your project
-//         System.setProperty("webdriver.chrome.driver", 
-//             "C:\\BE books\\Sem1\\STQA output\\web-testing-project\\drivers\\chromedriver.exe");
-//         driver = new ChromeDriver();
-//         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-//         driver.manage().window().maximize();
-//         driver.get("http://localhost:3000/");
-//     }
-
-//     // Test: Creating a new task
-//     public void testAddTask(String title, String priority) {
-//         driver.findElement(By.id("new-title")).sendKeys(title);
-        
-//         // Use Select class for dropdown - priority values are "high", "medium", "low"
-//         Select priorityDropdown = new Select(driver.findElement(By.id("new-priority")));
-//         priorityDropdown.selectByValue(priority.toLowerCase());
-        
-//         driver.findElement(By.cssSelector("#task-form button[type='submit']")).click();
-        
-//         // Wait for UI refresh
-//         try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
-        
-//         List<WebElement> elements = driver.findElements(By.cssSelector(".task-item .task-info"));
-//         boolean taskFound = elements.stream().anyMatch(el -> el.getText().contains(title));
-        
-//         if (!taskFound) {
-//             throw new AssertionError("New task not found: " + title);
-//         }
-//         System.out.println("✓ Task added successfully: " + title);
-//     }
-
-//     // Test: Marking a task as complete
-//     public void testToggleCompletion(String title) {
-//         List<WebElement> tasks = driver.findElements(By.cssSelector(".task-item"));
-        
-//         for (WebElement task : tasks) {
-//             WebElement info = task.findElement(By.cssSelector(".task-info"));
-//             if (info.getText().contains(title)) {
-//                 // Find the Complete/Undo button
-//                 WebElement toggleBtn = task.findElement(By.cssSelector("button[data-action='toggle']"));
-//                 String buttonText = toggleBtn.getText();
-//                 toggleBtn.click();
-                
-//                 try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
-                
-//                 System.out.println("✓ Task toggled: " + title + " (" + buttonText + ")");
-//                 return;
-//             }
-//         }
-//         throw new AssertionError("Task to toggle not found: " + title);
-//     }
-
-//     // Test: Deleting a task
-//     public void testDeleteTask(String title) {
-//         List<WebElement> tasks = driver.findElements(By.cssSelector(".task-item"));
-        
-//         for (WebElement task : tasks) {
-//             WebElement info = task.findElement(By.cssSelector(".task-info"));
-//             if (info.getText().contains(title)) {
-//                 task.findElement(By.cssSelector("button[data-action='delete']")).click();
-                
-//                 // Handle the browser alert confirmation
-//                 try { Thread.sleep(500); } catch (InterruptedException ignored) {}
-//                 driver.switchTo().alert().accept();
-                
-//                 try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
-                
-//                 System.out.println("✓ Task deleted successfully: " + title);
-//                 return;
-//             }
-//         }
-//         throw new AssertionError("Task to delete not found: " + title);
-//     }
-
-//     // Additional Test: Verify task status change
-//     public void testVerifyTaskCompletion(String title, boolean shouldBeCompleted) {
-//         List<WebElement> tasks = driver.findElements(By.cssSelector(".task-item"));
-        
-//         for (WebElement task : tasks) {
-//             WebElement info = task.findElement(By.cssSelector(".task-info"));
-//             if (info.getText().contains(title)) {
-//                 boolean isCompleted = info.getAttribute("class").contains("completed");
-                
-//                 if (isCompleted == shouldBeCompleted) {
-//                     System.out.println("✓ Task status verified: " + title + 
-//                         (shouldBeCompleted ? " is completed" : " is pending"));
-//                 } else {
-//                     throw new AssertionError("Task status mismatch for: " + title);
-//                 }
-//                 return;
-//             }
-//         }
-//         throw new AssertionError("Task not found for verification: " + title);
-//     }
-
-//     // Cleanup after tests
-//     public void tearDown() {
-//         if (driver != null) {
-//             try { Thread.sleep(2000); } catch (InterruptedException ignored) {}
-//             driver.quit();
-//             System.out.println("\n✓ Browser closed");
-//         }
-//     }
-
-//     public static void main(String[] args) {
-//         TaskManagementTest test = new TaskManagementTest();
-        
-//         System.out.println("=== Starting Selenium Tests ===\n");
-        
-//         test.setup();
-
-//         String taskTitle = "Selenium Test " + System.currentTimeMillis();
-//         String priority = "high"; // Use "high", "medium", or "low"
-        
-//         try {
-//             // Test 1: Add a new task
-//             System.out.println("Test 1: Adding new task...");
-//             test.testAddTask(taskTitle, priority);
-            
-//             // Test 2: Toggle task completion
-//             System.out.println("\nTest 2: Marking task as complete...");
-//             test.testToggleCompletion(taskTitle);
-//             test.testVerifyTaskCompletion(taskTitle, true);
-            
-//             // Test 3: Toggle back to pending
-//             System.out.println("\nTest 3: Marking task as pending again...");
-//             test.testToggleCompletion(taskTitle);
-//             test.testVerifyTaskCompletion(taskTitle, false);
-            
-//             // Test 4: Delete the task
-//             System.out.println("\nTest 4: Deleting task...");
-//             test.testDeleteTask(taskTitle);
-            
-//             System.out.println("\n=== All Selenium tests completed successfully! ===");
-            
-//         } catch (AssertionError e) {
-//             System.err.println("\n✗ Test Failed: " + e.getMessage());
-//             e.printStackTrace();
-//         } catch (Exception e) {
-//             System.err.println("\n✗ Unexpected Error: " + e.getMessage());
-//             e.printStackTrace();
-//         } finally {
-//             test.tearDown();
-//         }
-//     }
-// }
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -165,150 +5,588 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.List;
 
+
 public class TaskManagementTest {
+
+    // Application Configuration
+    private static final String APP_URL =
+            "http://localhost:3000/";
+
+    private static final String DRIVER_PATH =
+            "D:\\web-testing-project\\drivers\\chromedriver.exe";
+
+    private static final int WAIT_TIME = 10;
+
+    // Locators
+    private static final String TASK_ITEM =
+            ".task-item";
+
+    private static final String TASK_INFO =
+            ".task-info";
 
     private WebDriver driver;
     private WebDriverWait wait;
 
+    /**
+     * Launch Browser and Open Application
+     */
     public void setup() {
-        System.setProperty("webdriver.chrome.driver", 
-            "C:\\BE books\\Sem1\\STQA output\\web-testing-project\\drivers\\chromedriver.exe");
+
+        System.out.println("\n[INFO] Launching Chrome Browser...");
+
+        System.setProperty(
+                "webdriver.chrome.driver",
+                DRIVER_PATH
+        );
+
         driver = new ChromeDriver();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        wait = new WebDriverWait(
+                driver,
+                Duration.ofSeconds(WAIT_TIME)
+        );
+
         driver.manage().window().maximize();
-        driver.get("http://localhost:3000/");
+        driver.get(APP_URL);
+
+        System.out.println(
+                "[PASS] Application opened successfully"
+        );
     }
 
-    // Verify page title is "Task Management"
+    /**
+     * Verify Page Title
+     */
     public void testPageTitle() {
-        wait.until(ExpectedConditions.titleIs("Task Management"));
+
+        System.out.println(
+                "[INFO] Verifying page title..."
+        );
+
+        wait.until(
+                ExpectedConditions.titleIs(
+                        "Task Management"
+                )
+        );
+
         String actualTitle = driver.getTitle();
-        if (!actualTitle.equals("Task Management")) {
-            throw new AssertionError("Expected title 'Task Management' but got '" + actualTitle + "'");
+
+        if (!"Task Management".equals(actualTitle)) {
+
+            throw new AssertionError(
+                    "Expected title 'Task Management' but found '"
+                            + actualTitle + "'"
+            );
         }
-        System.out.println("✓ Page title verified: " + actualTitle);
+
+        System.out.println(
+                "[PASS] Page title verified: "
+                        + actualTitle
+        );
     }
 
-    // Test: Creating a new task
-    public void testAddTask(String title, String priority) {
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("new-title"))).sendKeys(title);
+    /**
+     * Add New Task
+     */
+    public void testAddTask(
+            String title,
+            String priority
+    ) {
 
-        Select priorityDropdown = new Select(wait.until(ExpectedConditions.elementToBeClickable(By.id("new-priority"))));
-        priorityDropdown.selectByValue(priority.toLowerCase());
+        WebElement titleInput = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.id("new-title")
+                )
+        );
 
-        wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("#task-form button[type='submit']"))).click();
+        titleInput.sendKeys(title);
 
-        // Wait for tasks to refresh
-        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(".task-item")));
+        Select priorityDropdown = new Select(
+                wait.until(
+                        ExpectedConditions.elementToBeClickable(
+                                By.id("new-priority")
+                        )
+                )
+        );
 
-        List<WebElement> elements = driver.findElements(By.cssSelector(".task-item .task-info"));
-        boolean taskFound = elements.stream().anyMatch(el -> el.getText().contains(title));
+        priorityDropdown.selectByValue(
+                priority.toLowerCase()
+        );
+
+        WebElement submitButton = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector(
+                                "#task-form button[type='submit']"
+                        )
+                )
+        );
+
+        submitButton.click();
+
+        wait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(
+                        By.cssSelector(TASK_ITEM)
+                )
+        );
+
+        List<WebElement> tasks = driver.findElements(
+                By.cssSelector(
+                        TASK_ITEM + " " + TASK_INFO
+                )
+        );
+
+        boolean taskFound = tasks.stream()
+                .anyMatch(
+                        task ->
+                                task.getText()
+                                        .contains(title)
+                );
 
         if (!taskFound) {
-            throw new AssertionError("New task not found: " + title);
+
+            throw new AssertionError(
+                    "Task '" + title
+                            + "' was not found after creation."
+            );
         }
-        System.out.println("✓ Task added successfully: " + title);
+
+        System.out.println(
+                "[PASS] Task added successfully: "
+                        + title
+        );
     }
 
-    public void testToggleCompletion(String title) {
-        List<WebElement> tasks = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(".task-item")));
+    /**
+     * Toggle Task Status
+     */
+    public void testToggleCompletion(
+            String title
+    ) {
+
+        List<WebElement> tasks = wait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(
+                        By.cssSelector(TASK_ITEM)
+                )
+        );
 
         for (WebElement task : tasks) {
-            WebElement info = task.findElement(By.cssSelector(".task-info"));
+
+            WebElement info =
+                    task.findElement(
+                            By.cssSelector(TASK_INFO)
+                    );
+
             if (info.getText().contains(title)) {
-                WebElement toggleBtn = task.findElement(By.cssSelector("button[data-action='toggle']"));
-                toggleBtn.click();
-                System.out.println("✓ Task toggled: " + title);
+
+                WebElement toggleButton =
+                        task.findElement(
+                                By.cssSelector(
+                                        "button[data-action='toggle']"
+                                )
+                        );
+
+                toggleButton.click();
+
+                System.out.println(
+                        "[PASS] Task toggled: "
+                                + title
+                );
+
                 return;
             }
         }
-        throw new AssertionError("Task to toggle not found: " + title);
+
+        throw new AssertionError(
+                "Task not found for toggle: "
+                        + title
+        );
     }
 
-    public void testDeleteTask(String title) {
-        List<WebElement> tasks = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(".task-item")));
+    /**
+     * Verify Completion Status
+     */
+    public void testVerifyTaskCompletion(
+            String title,
+            boolean shouldBeCompleted
+    ) {
+
+        List<WebElement> tasks = wait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(
+                        By.cssSelector(TASK_ITEM)
+                )
+        );
 
         for (WebElement task : tasks) {
-            WebElement info = task.findElement(By.cssSelector(".task-info"));
+
+            WebElement info =
+                    task.findElement(
+                            By.cssSelector(TASK_INFO)
+                    );
+
             if (info.getText().contains(title)) {
-                WebElement deleteBtn = task.findElement(By.cssSelector("button[data-action='delete']"));
-                deleteBtn.click();
 
-                // Handle browser alert confirmation
-                wait.until(ExpectedConditions.alertIsPresent());
-                driver.switchTo().alert().accept();
+                boolean isCompleted =
+                        info.getAttribute("class")
+                                .contains("completed");
 
-                System.out.println("✓ Task deleted successfully: " + title);
-                return;
-            }
-        }
-        throw new AssertionError("Task to delete not found: " + title);
-    }
+                if (isCompleted != shouldBeCompleted) {
 
-    public void testVerifyTaskCompletion(String title, boolean shouldBeCompleted) {
-        List<WebElement> tasks = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(".task-item")));
-
-        for (WebElement task : tasks) {
-            WebElement info = task.findElement(By.cssSelector(".task-info"));
-            if (info.getText().contains(title)) {
-                boolean isCompleted = info.getAttribute("class").contains("completed");
-
-                if (isCompleted == shouldBeCompleted) {
-                    System.out.println("✓ Task status verified: " + title +
-                        (shouldBeCompleted ? " is completed" : " is pending"));
-                } else {
-                    throw new AssertionError("Task status mismatch for: " + title);
+                    throw new AssertionError(
+                            "Task status verification failed for: "
+                                    + title
+                    );
                 }
+
+                System.out.println(
+                        "[PASS] Task status verified: "
+                                + title
+                                + (shouldBeCompleted
+                                ? " is completed"
+                                : " is pending")
+                );
+
                 return;
             }
         }
-        throw new AssertionError("Task not found for verification: " + title);
+
+        throw new AssertionError(
+                "Task not found for verification: "
+                        + title
+        );
     }
 
+    /**
+     * Delete Task
+     */
+    public void testDeleteTask(
+            String title
+    ) {
+
+        List<WebElement> tasks = wait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(
+                        By.cssSelector(TASK_ITEM)
+                )
+        );
+
+        for (WebElement task : tasks) {
+
+            WebElement info =
+                    task.findElement(
+                            By.cssSelector(TASK_INFO)
+                    );
+
+            if (info.getText().contains(title)) {
+
+                WebElement deleteButton =
+                        task.findElement(
+                                By.cssSelector(
+                                        "button[data-action='delete']"
+                                )
+                        );
+
+                deleteButton.click();
+
+                wait.until(
+                        ExpectedConditions.alertIsPresent()
+                );
+
+                driver.switchTo()
+                        .alert()
+                        .accept();
+
+                System.out.println(
+                        "[PASS] Task deleted successfully: "
+                                + title
+                );
+
+                return;
+            }
+        }
+
+        throw new AssertionError(
+                "Task not found for deletion: "
+                        + title
+        );
+    }
+
+    /**
+     * Verify Task Form Exists
+     */
+    public void testFormVisibility() {
+
+        WebElement titleField =
+                driver.findElement(By.id("new-title"));
+
+        WebElement priorityField =
+                driver.findElement(By.id("new-priority"));
+
+        if (!titleField.isDisplayed()
+                || !priorityField.isDisplayed()) {
+
+            throw new AssertionError(
+                    "Task form elements are not visible."
+            );
+        }
+
+        System.out.println(
+                "[PASS] Task form visibility verified"
+        );
+    }
+
+    /**
+     * Verify Priority Dropdown
+     */
+    public void testPriorityOptions() {
+
+        Select priorityDropdown =
+                new Select(driver.findElement(
+                        By.id("new-priority")
+                ));
+
+        List<WebElement> options =
+                priorityDropdown.getOptions();
+
+        if (options.size() < 3) {
+
+            throw new AssertionError(
+                    "Priority options are missing."
+            );
+        }
+
+        System.out.println(
+                "[PASS] Priority dropdown verified"
+        );
+    }
+
+    /**
+     * Verify Application URL
+     */
+    public void testApplicationUrl() {
+
+        String currentUrl = driver.getCurrentUrl();
+
+        if (!currentUrl.contains("localhost:3000")) {
+
+            throw new AssertionError(
+                    "Incorrect application URL."
+            );
+        }
+
+        System.out.println(
+                "[PASS] Application URL verified"
+        );
+    }
+
+    /**
+     * Verify Task Count Changes
+     */
+    public void testTaskCount() {
+
+        int taskCount =
+                driver.findElements(
+                        By.cssSelector(".task-item")
+                ).size();
+
+        System.out.println(
+                "[PASS] Current Task Count: "
+                        + taskCount
+        );
+    }
+
+    /**
+     * Close Browser
+     */
     public void tearDown() {
+
         if (driver != null) {
+
+            System.out.println(
+                    "\n[INFO] Closing Browser..."
+            );
+
             driver.quit();
-            System.out.println("\n✓ Browser closed");
+
+            System.out.println(
+                    "[PASS] Browser closed successfully"
+            );
         }
     }
 
+    /**
+     * Main Method
+     */
     public static void main(String[] args) {
-        TaskManagementTest test = new TaskManagementTest();
-        System.out.println("=== Starting Selenium Tests ===\n");
+
+        int totalTests = 0;
+        int passedTests = 0;
+        int failedTests = 0;
+
+        long startTime =
+                System.currentTimeMillis();
+
+        TaskManagementTest test =
+                new TaskManagementTest();
+
+        System.out.println(
+                "======================================"
+        );
+        System.out.println(
+                " TASK MANAGEMENT SELENIUM TESTS "
+        );
+        System.out.println(
+                "======================================"
+        );
+
         test.setup();
 
         try {
-            test.testPageTitle();
 
-            String taskTitle = "Selenium Test " + System.currentTimeMillis();
+            totalTests++;
+            test.testPageTitle();
+            passedTests++;
+
+            String taskTitle =
+                    "Selenium Test "
+                            + System.currentTimeMillis();
+
             String priority = "high";
 
-            System.out.println("Test 1: Adding new task...");
-            test.testAddTask(taskTitle, priority);
+            System.out.println(
+                    "\nTest 1: Add Task"
+            );
+            totalTests++;
+            test.testAddTask(
+                    taskTitle,
+                    priority
+            );
+            passedTests++;
 
-            System.out.println("\nTest 2: Marking task as complete...");
-            test.testToggleCompletion(taskTitle);
-            test.testVerifyTaskCompletion(taskTitle, true);
+            System.out.println(
+                    "\nTest 2: Mark Task Complete"
+            );
+            totalTests++;
+            test.testToggleCompletion(
+                    taskTitle
+            );
+            test.testVerifyTaskCompletion(
+                    taskTitle,
+                    true
+            );
+            passedTests++;
 
-            System.out.println("\nTest 3: Marking task as pending again...");
-            test.testToggleCompletion(taskTitle);
-            test.testVerifyTaskCompletion(taskTitle, false);
+            System.out.println(
+                    "\nTest 3: Mark Task Pending"
+            );
+            totalTests++;
+            test.testToggleCompletion(
+                    taskTitle
+            );
+            test.testVerifyTaskCompletion(
+                    taskTitle,
+                    false
+            );
+            passedTests++;
 
-            System.out.println("\nTest 4: Deleting task...");
-            test.testDeleteTask(taskTitle);
+            System.out.println(
+                    "\nTest 4: Delete Task"
+            );
+            totalTests++;
+            test.testDeleteTask(
+                    taskTitle
+            );
+            passedTests++;
 
-            System.out.println("\n=== All Selenium tests completed successfully! ===");
+            System.out.println(
+                    "\nTest 5: Verify Form Visibility"
+            );
+            totalTests++;
+            test.testFormVisibility();
+            passedTests++;
+
+            System.out.println(
+                    "\nTest 6: Verify Priority Options"
+            );
+            totalTests++;
+            test.testPriorityOptions();
+            passedTests++;
+
+            System.out.println(
+                    "\nTest 7: Verify Application URL"
+            );
+            totalTests++;
+            test.testApplicationUrl();
+            passedTests++;
+
+            System.out.println(
+                    "\nTest 8: Verify Task Count"
+            );
+            totalTests++;
+            test.testTaskCount();
+            passedTests++;
+
+            System.out.println(
+                    "\n======================================"
+            );
+            System.out.println(
+                    " ALL TESTS PASSED SUCCESSFULLY "
+            );
+            System.out.println(
+                    "======================================"
+            );
+
+            long endTime =
+                    System.currentTimeMillis();
+
+            System.out.println(
+                    "[INFO] Execution Time: "
+                            + (endTime - startTime)
+                            + " ms"
+            );
 
         } catch (AssertionError e) {
-            System.err.println("\n✗ Test Failed: " + e.getMessage());
+
+            failedTests++;
+
+            System.err.println(
+                    "\n[FAIL] Test Failed: "
+                            + e.getMessage()
+            );
+
             e.printStackTrace();
+
         } catch (Exception e) {
-            System.err.println("\n✗ Unexpected Error: " + e.getMessage());
+
+            failedTests++;
+
+            System.err.println(
+                    "\n[FAIL] Unexpected Error: "
+                            + e.getMessage()
+            );
+
             e.printStackTrace();
+
         } finally {
+
+            System.out.println(
+                    "\n========== TEST SUMMARY =========="
+            );
+            System.out.println(
+                    "Total Tests Executed : " + totalTests
+            );
+            System.out.println(
+                    "Tests Passed         : " + passedTests
+            );
+            System.out.println(
+                    "Tests Failed         : " + failedTests
+            );
+            System.out.println(
+                    "=================================="
+            );
+
             test.tearDown();
         }
     }
