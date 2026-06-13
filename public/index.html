@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Management</title> <!-- ✅ FIXED -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    #task-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      border-color: #6366f1;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #4f46e5;
+    }
+
+    #task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      padding: 12px;
+      border: 1px solid #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .priority {
+      margin-left: 8px;
+      font-size: 12px;
+    }
+
+    .high { color: #ef4444; }
+    .medium { color: #f59e0b; }
+    .low { color: #10b981; }
+
+    .task-actions button {
+      margin-left: 5px;
+      background: #e5e7eb;
+      color: #111;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Task Management</h1> <!-- ✅ FIXED -->
+
+  <form id="task-form">
+    <input type="text" id="new-title" placeholder="Add a task..." required>
+    
+    <select id="new-priority">
+      <option value="high">High</option>
+      <option value="medium" selected>Medium</option>
+      <option value="low">Low</option>
+    </select>
+
+    <button type="submit">Add</button> <!-- ✅ FIXED -->
+  </form>
+
+  <ul id="task-list"></ul>
+</div>
+
+<script>
+  const taskList = document.getElementById("task-list");
+  const taskForm = document.getElementById("task-form");
+  const newTitle = document.getElementById("new-title");
+  const newPriority = document.getElementById("new-priority");
+
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+  function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+  function loadTasks() {
+    taskList.innerHTML = "";
+
+    tasks.forEach(task => {
+      const li = document.createElement("li");
+      li.className = "task-item";
+
+      li.innerHTML = `
+        <div class="task-info ${task.status === "completed" ? "completed" : ""}">
+          ${task.title}
+          <span class="priority ${task.priority}">${task.priority}</span>
+        </div>
+
+        <div class="task-actions">
+          <button data-id="${task.id}" data-action="toggle">
+            ${task.status === "pending" ? "Done" : "Undo"}
+          </button>
+          <button data-id="${task.id}" data-action="delete">Delete</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+    });
+  }
+
+  taskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const title = newTitle.value.trim();
+    const priority = newPriority.value;
+
+    if (!title) return;
+
+    tasks.push({
+      id: Date.now(),
+      title,
+      priority,
+      status: "pending"
+    });
+
+    saveTasks();
+    loadTasks();
+    newTitle.value = "";
+  });
+
+  taskList.addEventListener("click", (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+
+    const id = Number(e.target.dataset.id);
+    const action = e.target.dataset.action;
+
+    if (action === "toggle") {
+      const task = tasks.find(t => t.id === id);
+      task.status = task.status === "pending" ? "completed" : "pending";
+    }
+
+    if (action === "delete") {
+      if (confirm("Delete this task?")) { // ✅ IMPORTANT FIX
+        tasks = tasks.filter(t => t.id !== id);
+      }
+    }
+
+    saveTasks();
+    loadTasks();
+  });
+
+  loadTasks();
+</script>
+
+</body>
+</html>
